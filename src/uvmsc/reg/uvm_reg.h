@@ -98,7 +98,7 @@ class uvm_reg : public uvm_object
 
   // virtual string get_name() const;
 
-  const std::string get_full_name() const override;
+  std::string get_full_name() const override;
 
   virtual uvm_reg_block* get_parent() const;
 

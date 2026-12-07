@@ -89,7 +89,7 @@ class uvm_sequencer_param_base : public uvm_sequencer_base
   /////////////////////////////////////////////////////
 
   const char* kind() const override; // SystemC API
-  const std::string get_type_name() const override;
+  std::string get_type_name() const override;
   void put_response_base( uvm_handle<RSP> rsp );
   void m_last_req_push_front( uvm_handle<REQ> item );
   void m_last_rsp_push_front( uvm_handle<RSP> item );
@@ -532,7 +532,7 @@ const char* uvm_sequencer_param_base<REQ,RSP>::kind() const
 //----------------------------------------------------------------------
 
 template <typename REQ, typename RSP>
-const std::string uvm_sequencer_param_base<REQ,RSP>::get_type_name() const
+std::string uvm_sequencer_param_base<REQ,RSP>::get_type_name() const
 {
   return std::string(this->kind());
 }

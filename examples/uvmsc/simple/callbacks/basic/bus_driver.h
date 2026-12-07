@@ -55,7 +55,7 @@ class bus_driver : public uvm::uvm_component
     in("in", this)
   {}
 
-  const std::string get_type_name() const override
+  std::string get_type_name() const override
   {
     return "bus_driver";
   }

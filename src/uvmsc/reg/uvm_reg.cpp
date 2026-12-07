@@ -207,7 +207,7 @@ void uvm_reg::set_offset( uvm_reg_map* map,
 //! The base of the hierarchical name is the root block.
 //----------------------------------------------------------------------
 
-const std::string uvm_reg::get_full_name() const
+std::string uvm_reg::get_full_name() const
 {
   if (m_regfile_parent != nullptr)
     return m_regfile_parent->get_full_name() + "." + get_name();
@@ -2042,7 +2042,9 @@ void uvm_reg::set_parent( uvm_reg_block* blk_parent,
                           uvm_reg_file* regfile_parent )
 {
   if (m_parent != nullptr)
+  {
     // UVM-SV TODO: remove register from previous parent
+  }
 
   m_parent = blk_parent;
   m_regfile_parent = regfile_parent;

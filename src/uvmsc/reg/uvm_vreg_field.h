@@ -70,7 +70,7 @@ class uvm_vreg_field : public uvm_object
 
   // virtual get_name() const;
 
-  const std::string get_full_name() const override;
+  std::string get_full_name() const override;
 
   virtual uvm_vreg* get_parent() const;
 

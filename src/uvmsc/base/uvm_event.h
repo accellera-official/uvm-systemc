@@ -29,12 +29,9 @@
 
 #include "uvmsc/base/uvm_object.h"
 
-// forward declaration of uvm_packer used in uvm_object
-class uvm_object;
-class uvm_event_callback;
-class uvm_printer;
-
 namespace uvm {
+
+class uvm_event_callback;
 
 //----------------------------------------------------------------------
 // CLASS: uvm_event
@@ -105,7 +102,7 @@ class uvm_event : public uvm_object
 
   virtual uvm_object* create( const std::string& name = "" );
 
-  virtual const std::string get_type_name() const;
+  virtual std::string get_type_name() const;
 
   virtual void do_print( const uvm_printer& printer ) const;
 

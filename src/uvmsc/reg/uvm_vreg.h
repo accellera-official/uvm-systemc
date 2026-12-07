@@ -112,7 +112,7 @@ class uvm_vreg : public uvm_object
 
   //virtual std::string get_name() const; // inherit from base class
 
-  const std::string get_full_name() const override;
+  std::string get_full_name() const override;
 
   virtual uvm_reg_block* get_parent() const;
 
