@@ -65,7 +65,7 @@ private:
     friend uvm_handle<U> uvm_make_handle(Args&&... args);
 
     template <typename U>
-    friend uvm_handle<U> uvm_adopt_handle(U* ptr);
+    friend uvm_handle<U> uvm_assign_handle(U* ptr);
 
     template <typename To, typename From>
     friend uvm_handle<To> uvm_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept;
@@ -83,7 +83,7 @@ uvm_handle<T> uvm_make_handle(Args&&... args)
 }
 
 //----------------------------------------------------------------------
-// function: uvm_adopt_handle
+// function: uvm_assign_handle
 //
 //! Returns an owning handle to the object pointed to by \p ptr. The object
 //! is deleted when its last owning handle is released. If \p ptr is null,
@@ -96,7 +96,7 @@ uvm_handle<T> uvm_make_handle(Args&&... args)
 //----------------------------------------------------------------------
 
 template <typename T>
-uvm_handle<T> uvm_adopt_handle(T* ptr)
+uvm_handle<T> uvm_assign_handle(T* ptr)
 {
     return ptr ? uvm_handle<T>(std::shared_ptr<T>(ptr)) : uvm_handle<T>();
 }
