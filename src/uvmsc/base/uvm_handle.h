@@ -65,13 +65,13 @@ private:
     friend uvm_handle<U> uvm_make_handle(Args&&... args);
 
     template <typename U>
-    friend uvm_handle<U> m_adopt_handle(U* ptr);
+    friend uvm_handle<U> uvm_adopt_handle(U* ptr);
 
     template <typename To, typename From>
-    friend uvm_handle<To> m_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept;
+    friend uvm_handle<To> uvm_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept;
 
     template <typename To, typename From>
-    friend uvm_handle<To> m_static_handle_cast(const uvm_handle<From>& ptr) noexcept;
+    friend uvm_handle<To> uvm_static_handle_cast(const uvm_handle<From>& ptr) noexcept;
 
     std::shared_ptr<T> ptr_;
 };
@@ -81,27 +81,6 @@ uvm_handle<T> uvm_make_handle(Args&&... args)
 {
     return uvm_handle<T>(std::make_shared<T>(std::forward<Args>(args)...));
 }
-
-// Implementation-defined helpers with access to handle ownership.
-template <typename T>
-uvm_handle<T> m_adopt_handle(T* ptr)
-{
-    return ptr ? uvm_handle<T>(std::shared_ptr<T>(ptr)) : uvm_handle<T>();
-}
-
-template <typename To, typename From>
-uvm_handle<To> m_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept
-{
-    return uvm_handle<To>(std::dynamic_pointer_cast<To>(ptr.ptr_));
-}
-
-template <typename To, typename From>
-uvm_handle<To> m_static_handle_cast(const uvm_handle<From>& ptr) noexcept
-{
-    return uvm_handle<To>(std::static_pointer_cast<To>(ptr.ptr_));
-}
-
-// Public handle helpers.
 
 //----------------------------------------------------------------------
 // function: uvm_adopt_handle
@@ -119,7 +98,7 @@ uvm_handle<To> m_static_handle_cast(const uvm_handle<From>& ptr) noexcept
 template <typename T>
 uvm_handle<T> uvm_adopt_handle(T* ptr)
 {
-    return ::uvm::m_adopt_handle(ptr);
+    return ptr ? uvm_handle<T>(std::shared_ptr<T>(ptr)) : uvm_handle<T>();
 }
 
 //----------------------------------------------------------------------
@@ -137,7 +116,7 @@ uvm_handle<T> uvm_adopt_handle(T* ptr)
 template <typename To, typename From>
 uvm_handle<To> uvm_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept
 {
-    return ::uvm::m_dynamic_handle_cast<To>(ptr);
+    return uvm_handle<To>(std::dynamic_pointer_cast<To>(ptr.ptr_));
 }
 
 //----------------------------------------------------------------------
@@ -156,7 +135,7 @@ uvm_handle<To> uvm_dynamic_handle_cast(const uvm_handle<From>& ptr) noexcept
 template <typename To, typename From>
 uvm_handle<To> uvm_static_handle_cast(const uvm_handle<From>& ptr) noexcept
 {
-    return ::uvm::m_static_handle_cast<To>(ptr);
+    return uvm_handle<To>(std::static_pointer_cast<To>(ptr.ptr_));
 }
 
 // Comparisons use pointer identity, not object contents.
