@@ -80,8 +80,7 @@ void ubus_master_driver::get_and_drive()
     auto req = this->seq_item_port.get_next_item();
 
     // TODO check
-    auto rsp =uvm::uvm_assign_handle(dynamic_cast<ubus_transfer*>(req->clone()));
-    rsp = req;
+    auto rsp = req.clone();
 
     rsp->set_id_info(req);
     drive_transfer(*rsp);

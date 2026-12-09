@@ -55,6 +55,8 @@ public:
     T* operator->() const noexcept { return ptr_.get(); }
     explicit operator bool() const noexcept { return static_cast<bool>(ptr_); }
 
+    uvm_handle<T> clone() const;
+
 private:
     explicit uvm_handle(std::shared_ptr<T> ptr) noexcept : ptr_(std::move(ptr)) {}
 
@@ -136,6 +138,27 @@ template <typename To, typename From>
 uvm_handle<To> uvm_static_handle_cast(const uvm_handle<From>& ptr) noexcept
 {
     return uvm_handle<To>(std::static_pointer_cast<To>(ptr.ptr_));
+}
+
+//----------------------------------------------------------------------
+// member function: clone
+//
+//! The clone method calls the referenced object's virtual clone method to
+//! create a copy of the same dynamic type. It takes ownership of the copy,
+//! casts it to type T, and returns an owning handle to it.
+//!
+//! If this handle is empty, the object's clone method returns null, or
+//! the cast fails, an empty handle is returned.
+//----------------------------------------------------------------------
+
+template <typename T>
+uvm_handle<T> uvm_handle<T>::clone() const
+{
+    if (!ptr_)
+        return {};
+
+    auto cloned = uvm_assign_handle(ptr_->clone());
+    return uvm_dynamic_handle_cast<T>(cloned);
 }
 
 // Comparisons use pointer identity, not object contents.

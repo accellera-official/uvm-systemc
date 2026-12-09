@@ -59,8 +59,7 @@ class producer : public uvm::uvm_component
       num.str(""); // clear string
       num << count;
 
-      auto cloned = uvm::uvm_assign_handle(proto.clone());
-      p = uvm::uvm_dynamic_handle_cast<T>(cloned);
+      p = proto.clone();
       p->set_name(get_name() + "-" + num.str());
 
       // TODO
@@ -85,7 +84,7 @@ class producer : public uvm::uvm_component
   }
 
  protected:
-  T proto;
+  uvm::uvm_handle<T> proto = uvm::uvm_make_handle<T>();
   int num_packets;
   int count;
 };
