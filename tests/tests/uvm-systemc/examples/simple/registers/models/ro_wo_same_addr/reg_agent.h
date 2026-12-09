@@ -116,11 +116,10 @@ class reg_driver: public uvm::uvm_component
 
     while (true) // forever
     {
-      auto rw_req = seqr_port.peek();     // get_next_item
-      DO::rw(*rw_req);             // rw to dut
-      mon->ap.write(rw_req);      // also pass value to the monitor
+      auto rw = seqr_port.peek();     // get_next_item
+      DO::rw(*rw);             // rw to dut
+      mon->ap.write(rw);      // also pass value to the monitor
       seqr_port.get();         // item_done
-      seqr_port.put_response(rw_req);
     }
   }
 
@@ -170,7 +169,6 @@ class reg2rw_adapter : public uvm::uvm_reg_adapter
   reg2rw_adapter( std::string name = "reg2rw_adapter" ) : uvm::uvm_reg_adapter(name)
   {
     supports_byte_enable = true;
-    provides_responses = true;
   }
 
   uvm::uvm_handle<uvm::uvm_sequence_item> reg2bus( const uvm::uvm_reg_bus_op& rw ) override

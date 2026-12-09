@@ -131,14 +131,10 @@ class reg_driver : public uvm::uvm_component
 
     while (true)
     {
-      auto req = seqr_port.peek();
-      DO::rw(*req);
-      mon->ap.write(req);
-      auto rsp = field_reg_rw::type_id::create_handle("rsp");
-      rsp->copy(*req);
-      rsp->set_id_info(req);
+      auto rw = seqr_port.peek();
+      DO::rw(*rw);
+      mon->ap.write(rw);
       seqr_port.get();
-      seqr_port.put_response(rsp);
     }
   }
 };
@@ -179,8 +175,6 @@ class reg2rw_adapter : public uvm::uvm_reg_adapter
   : uvm::uvm_reg_adapter(name)
   {
     supports_byte_enable = true;
-    // SystemC passes copied requests; return the driver's modified response.
-    provides_responses = true;
   }
 
   virtual uvm::uvm_handle<uvm::uvm_sequence_item> reg2bus( const uvm::uvm_reg_bus_op& rw )
