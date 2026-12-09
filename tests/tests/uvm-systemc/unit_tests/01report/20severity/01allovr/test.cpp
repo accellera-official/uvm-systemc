@@ -109,7 +109,7 @@ class test : public uvm_test
 
   my_catcher ctchr;
 
-  virtual void run_phase(uvm_phase& phase)
+  void run_phase(uvm_phase& phase) override
   {
     phase.raise_objection(this);
 

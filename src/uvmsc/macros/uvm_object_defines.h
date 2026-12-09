@@ -284,10 +284,7 @@
 #define M_UVM_OBJECT_GET_TYPE_NAME_FUNC_PARAM(...) \
   std::string get_type_name() const override { \
      return #__VA_ARGS__; \
-  } \
-  virtual const char* kind() const { \
-    return #__VA_ARGS__; \
-  } \
+  }
 
 
 #endif /* UVM_OBJECT_DEFINES_H_ */

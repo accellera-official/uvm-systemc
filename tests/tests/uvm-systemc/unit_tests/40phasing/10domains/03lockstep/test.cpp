@@ -187,7 +187,7 @@ class test : public base
   //  phase.drop_objection(this);
   //}
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     phase_run[uvm_report_phase::get()] = true;
     if (phase_run.size() != 7)

@@ -41,7 +41,7 @@ class passive_comp : public uvm_component
   : uvm_component(name), busy(false), ending(false)
   {}
 
-  void main_phase(uvm_phase& phase)
+  void main_phase(uvm_phase& phase) override
   {
     UVM_INFO(get_name(), "main thread started...", UVM_LOW);
     while (!ending)
@@ -61,7 +61,7 @@ class passive_comp : public uvm_component
     UVM_INFO(get_name(), "main thread completed...", UVM_LOW);
   }
 
-  virtual void phase_ready_to_end(uvm_phase& phase)
+  void phase_ready_to_end(uvm_phase& phase) override
   {
     if (phase.get_name() == "main")
     {

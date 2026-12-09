@@ -83,7 +83,7 @@ public:
 
   my_catcher ctchr;
 
-  virtual void run_phase(uvm_phase& phase)
+  void run_phase(uvm_phase& phase) override
   {
     phase.raise_objection(this);
     uvm_report_cb::add(nullptr, &ctchr);
@@ -113,7 +113,7 @@ public:
     phase.drop_objection(this);
   }
 
-  virtual void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     if(ctchr.sev_map.size() != 32)
     {

@@ -71,7 +71,7 @@
 // -------------------------------------------
 
 #define M_UVM_COMPONENT_GET_TYPE_NAME_FUNC_PARAM(...) \
-  virtual std::string get_type_name() const { \
+  std::string get_type_name() const override { \
     return #__VA_ARGS__; \
   }
 

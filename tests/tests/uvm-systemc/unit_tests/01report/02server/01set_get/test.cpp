@@ -73,7 +73,7 @@ public:
   test( uvm_component_name name ) : uvm_test(name)
   {}
 
-  virtual void run_phase( uvm_phase& phase )
+  void run_phase( uvm_phase& phase ) override
   {
     auto serv = uvm_make_handle<my_server>("my_server");
 
@@ -95,7 +95,7 @@ public:
     UVM_INFO("MSG2", "Another message again", UVM_LOW);
   }
 
-  virtual void report_phase( uvm_phase& phase )
+  void report_phase( uvm_phase& phase ) override
   {
     uvm_handle<uvm_report_server> serv = uvm_report_server::get_server();
 

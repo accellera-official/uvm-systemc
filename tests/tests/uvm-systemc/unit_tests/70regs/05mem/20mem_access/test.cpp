@@ -152,7 +152,7 @@ public:
     UVM_OBJECT_UTILS(user_test_seq);
 
     // Drive all registers inside model
-    virtual void body()
+    void body() override
     {
       uvm_status_e status;
       sc_uint<64> data;
@@ -198,7 +198,7 @@ public:
     user_transaction( const std::string& name = "unnamed-user_transaction")
     : uvm_sequence_item(name) {}
 
-    void do_print(const uvm::uvm_printer& printer) const {
+    void do_print(const uvm::uvm_printer& printer) const override {
       uvm_sequence_item::do_print(printer);
       printer.print_field_int("addr", addr);
       printer.print_field_int("data", data);
@@ -229,7 +229,7 @@ public:
 
     UVM_COMPONENT_UTILS(user_driver);
 
-    void run_phase(uvm_phase & phase)
+    void run_phase(uvm_phase & phase) override
     {
       while(true)
       {
@@ -259,7 +259,7 @@ public:
       return txn;
     }
 
-    virtual void bus2reg(const uvm_sequence_item* bus_item, uvm_reg_bus_op & rw)
+    void bus2reg(const uvm_sequence_item* bus_item, uvm_reg_bus_op & rw) override
     {
       const user_transaction* txn = dynamic_cast<const user_transaction*>(bus_item);
       if (!txn)
@@ -287,7 +287,7 @@ public:
     user_driver*    drv;
     uvm::uvm_handle<user_test_seq>  seq;
 
-    virtual void build_phase(uvm_phase & phase)
+    void build_phase(uvm_phase & phase) override
     {
       uvm_test::build_phase(phase);
       // Create register model
@@ -297,7 +297,7 @@ public:
       drv = user_driver::type_id::create("drv", this);
     }
 
-    virtual void connect_phase(uvm_phase & phase)
+    void connect_phase(uvm_phase & phase) override
     {
       // Set model's sequencer and adapter sequence
       reg2bus_adapter* reg2bus = new reg2bus_adapter();
@@ -305,14 +305,14 @@ public:
       drv->seq_item_port.connect(sqr->seq_item_export);
     }
 
-    void end_of_elaboration_phase(uvm_phase & phase)
+    void end_of_elaboration_phase(uvm_phase & phase) override
     {
       uvm_coreservice_t::get()->set_default_printer(uvm_tree_printer::get_default());
       this->print();
       model->print();
     }
 
-    void run_phase(uvm_phase & phase)
+    void run_phase(uvm_phase & phase) override
     {
       phase.raise_objection(this);
       // Create register sequence
@@ -329,7 +329,7 @@ public:
     test( uvm_component_name name) : uvm_test(name)
     {}
 
-    virtual void report_phase(uvm_phase & phase)
+    void report_phase(uvm_phase & phase) override
     {
       uvm_coreservice_t* cs_ = uvm_coreservice_t::get();
       auto svr = cs_->get_report_server();
@@ -352,7 +352,7 @@ public:
       uvm_report_catcher(name)
     {}
 
-    virtual action_e do_catch()
+    action_e do_catch() override
     {
       return THROW;
     }

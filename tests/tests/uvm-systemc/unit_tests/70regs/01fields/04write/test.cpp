@@ -103,7 +103,7 @@ class tb_env : public uvm_env
   : uvm_env(name), reg_model(nullptr), bus(nullptr), reg2rw("reg2rw")
   {}
 
-  virtual void build_phase( uvm_phase& phase )
+  void build_phase( uvm_phase& phase ) override
   {
     if (reg_model == nullptr)
     {
@@ -116,7 +116,7 @@ class tb_env : public uvm_env
     }
   }
 
-  virtual void connect_phase( uvm_phase& phase )
+  void connect_phase( uvm_phase& phase ) override
   {
     uvm_env::connect_phase(phase);
     reg_model->default_map->set_sequencer(bus->sqr, &reg2rw);
@@ -134,7 +134,7 @@ class test : public uvm_test
   : uvm_test(name), env(nullptr)
   {}
 
-  virtual void build_phase( uvm_phase& phase )
+  void build_phase( uvm_phase& phase ) override
   {
     env = tb_env::type_id::create("env", this);
   }
@@ -161,7 +161,7 @@ class test : public uvm_test
     }
   }
 
-  virtual void run_phase( uvm_phase& phase )
+  void run_phase( uvm_phase& phase ) override
   {
     uvm_status_e status;
     uvm_reg_data_t wr_value = 0x1eaf;
@@ -190,7 +190,7 @@ class test : public uvm_test
     phase.drop_objection(this);
   }
 
-  virtual void report_phase( uvm_phase& phase )
+  void report_phase( uvm_phase& phase ) override
   {
     uvm_test::report_phase(phase);
     auto svr = uvm_coreservice_t::get()->get_report_server();

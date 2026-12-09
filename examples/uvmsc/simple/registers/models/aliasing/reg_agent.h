@@ -109,7 +109,7 @@ class reg_driver: public uvm::uvm_component
       m_parent(get_parent())
   {}
 
-  void run_phase(uvm::uvm_phase& phase)
+  void run_phase(uvm::uvm_phase& phase) override
   {
     reg_monitor* mon;
     mon = dynamic_cast<reg_monitor*>(m_parent->get_child("mon"));
@@ -145,14 +145,14 @@ class reg_agent : public uvm::uvm_agent
     sqr(nullptr), drv(nullptr), mon(nullptr)
   {}
 
-  virtual void build_phase(uvm::uvm_phase& phase)
+  void build_phase(uvm::uvm_phase& phase) override
   {
     sqr = reg_sequencer::type_id::create("sqr", this);
     drv = reg_driver<DO>::type_id::create("drv", this);
     mon = reg_monitor::type_id::create("mon", this);
   }
 
-  virtual void connect_phase(uvm::uvm_phase& phase)
+  void connect_phase(uvm::uvm_phase& phase) override
   {
     drv->seqr_port.connect(sqr->seq_item_export);
   }

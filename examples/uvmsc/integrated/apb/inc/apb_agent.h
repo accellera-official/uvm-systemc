@@ -45,9 +45,9 @@ class apb_agent : public uvm::uvm_agent
         apb_agent(uvm::uvm_component_name name);
         ~apb_agent();
 
-        virtual void build_phase(uvm::uvm_phase& phase);
+        void build_phase(uvm::uvm_phase& phase) override;
 
-        virtual void connect_phase(uvm::uvm_phase& phase);
+        void connect_phase(uvm::uvm_phase& phase) override;
 
 };
 
