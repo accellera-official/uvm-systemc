@@ -61,7 +61,8 @@ class transaction : public uvm::uvm_transaction
 {
  public:
 
-  /* rand */ int data; // TODO randomization
+  // TODO: randomization
+  /* rand */ int data;
   /* rand */ int addr;
 
   void copy( const transaction& t )

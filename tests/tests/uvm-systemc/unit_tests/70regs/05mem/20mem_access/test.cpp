@@ -106,6 +106,7 @@ public:
   class mmap_type : public uvm_reg_block
   {
   public:
+    // TODO: randomization
     /* rand */ mem_type* mem{nullptr};
 
     mmap_type(const std::string& name = "unnamed-mmap_type")
@@ -189,6 +190,7 @@ public:
   class user_transaction : public uvm_sequence_item
   {
   public:
+    // TODO: randomization
     /* rand */ sc_uint<32> addr;
     /* rand */ sc_uint<64> data;
     /* rand */ bool r_wn;

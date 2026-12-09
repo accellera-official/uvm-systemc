@@ -53,7 +53,7 @@ class ubus_transfer : public uvm::uvm_sequence_item
   using uvm_sequence_item::uvm_report_fatal;
 
 public:
-  // TODO Randomization
+  // TODO: randomization
   /* rand */ sc_dt::sc_uint<16> addr;
   /* rand */ ubus_read_write_enum read_write;
   /* rand */ unsigned int size;

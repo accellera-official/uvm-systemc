@@ -36,8 +36,9 @@
 class reg_Ra : public uvm::uvm_reg
 {
  public:
-  /*rand*/ uvm::uvm_reg_field* F1 {};  // TODO randomization
-  /*rand*/ uvm::uvm_reg_field* F2 {};
+  // TODO: randomization
+  /* rand */ uvm::uvm_reg_field* F1 {};
+  /* rand */ uvm::uvm_reg_field* F2 {};
 
   reg_Ra(std::string name = "Ra") : uvm::uvm_reg(name, 32, uvm::UVM_NO_COVERAGE)
   {}
@@ -58,8 +59,9 @@ class reg_Ra : public uvm::uvm_reg
 class reg_Rb : public uvm::uvm_reg
 {
  public:
-  /*rand*/ uvm::uvm_reg_field* F1 {};
-  /*rand*/ uvm::uvm_reg_field* F2 {};
+  // TODO: randomization
+  /* rand */ uvm::uvm_reg_field* F1 {};
+  /* rand */ uvm::uvm_reg_field* F2 {};
 
   reg_Rb(std::string name = "Rb") : uvm::uvm_reg(name, 32, uvm::UVM_NO_COVERAGE)
   {}
@@ -147,8 +149,9 @@ class alias_RaRb : public uvm::uvm_object
 class block_B : public uvm::uvm_reg_block
 {
  public:
-  /*rand*/ reg_Ra* Ra; // TODO randomization
-  /*rand*/ reg_Rb* Rb;
+  // TODO: randomization
+  /* rand */ reg_Ra* Ra;
+  /* rand */ reg_Rb* Rb;
 
   block_B(std::string name = "B") : uvm::uvm_reg_block( name, uvm::UVM_NO_COVERAGE )
   {}

@@ -26,6 +26,7 @@
 class transaction : public uvm::uvm_sequence_item
 {
 public:
+  // TODO: randomization
   /* rand */ sc_dt::sc_bv<32> addr;
   /* rand */ sc_dt::sc_bv<32> data;
   /* rand */ uvm::uvm_access_e dir {uvm::UVM_READ};

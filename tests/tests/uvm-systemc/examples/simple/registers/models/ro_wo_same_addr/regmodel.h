@@ -65,8 +65,9 @@ public:
 class reg_WO : public uvm::uvm_reg
 {
  public:
-  /*rand*/ uvm::uvm_reg_field* F1 {}; // TODO randomization
-  /*rand*/ uvm::uvm_reg_field* F2 {};
+  // TODO: randomization
+  /* rand */ uvm::uvm_reg_field* F1 {};
+  /* rand */ uvm::uvm_reg_field* F2 {};
 
   // Register reg_WO:
   // msb                                                                                           lsb
@@ -97,8 +98,9 @@ class reg_WO : public uvm::uvm_reg
 class block_B : public uvm::uvm_reg_block
 {
  public:
-  /*rand*/ reg_RO* R; // TODO randomization
-  /*rand*/ reg_WO* W;
+  // TODO: randomization
+  /* rand */ reg_RO* R;
+  /* rand */ reg_WO* W;
 
   // Register block block_B (part of map 'default_map').
   // Addr   msb                                                                                           lsb

@@ -97,6 +97,7 @@ class read_byte_seq : public ubus_base_sequence
 {
 public:
 
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int transmit_del;
 
@@ -164,7 +165,7 @@ class read_half_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int transmit_del;
 
@@ -233,7 +234,7 @@ class read_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int transmit_del;
 
@@ -305,7 +306,7 @@ class read_double_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int transmit_del;
 
@@ -385,7 +386,7 @@ class write_byte_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int data0;
   /* rand */ unsigned int transmit_del;
@@ -453,7 +454,7 @@ class write_half_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int data0;
   /* rand */ unsigned int data1;
@@ -524,7 +525,7 @@ class write_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int data0;
   /* rand */ unsigned int data1;
@@ -605,7 +606,7 @@ class write_double_word_seq : public ubus_base_sequence
 {
 public:
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ unsigned int start_addr;
   /* rand */ unsigned int data0;
   /* rand */ unsigned int data1;

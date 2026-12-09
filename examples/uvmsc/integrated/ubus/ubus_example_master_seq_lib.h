@@ -50,10 +50,12 @@ class incr_read_byte_seq : public ubus_base_sequence
 
   read_byte_seq read_byte_seq0;
 
+  // TODO: randomization
   /* rand */ unsigned int count{};
   /* rand */ sc_dt::sc_uint<16> start_address;
   /* rand */ unsigned int incr_transmit_del;
 
+  // TODO: constraints
   /*
   constraint count_ct { (count < 20); }
   constraint transmit_del_ct { (incr_transmit_del <= 10); }
@@ -100,6 +102,7 @@ class incr_write_byte_seq : public ubus_base_sequence
     
   write_byte_seq write_byte_seq0;
 
+  // TODO: randomization
   /* rand */ unsigned int count{};
   /* rand */ sc_dt::sc_uint<16> start_address;
   /* rand */ unsigned int incr_transmit_del;
@@ -182,6 +185,7 @@ class r8_w8_r4_w4_seq : public ubus_base_sequence
   write_word_seq        write_word_seq0;
   write_double_word_seq write_double_word_seq0;
 
+  // TODO: randomization
   /* rand */ sc_dt::sc_uint<16> start_address;
 
   //constraint start_address_ct { (start_address == 16'h4000); }
@@ -236,6 +240,7 @@ class read_modify_write_seq : public ubus_base_sequence
   uvm::uvm_handle<read_byte_seq>  read_byte_seq0;
   uvm::uvm_handle<write_byte_seq> write_byte_seq0;
 
+  // TODO: randomization
   /* rand */ sc_dt::sc_uint<16> addr_check;
   sc_dt::sc_uint<8> m_data0_check;
 

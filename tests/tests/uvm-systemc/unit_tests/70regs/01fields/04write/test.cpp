@@ -49,6 +49,7 @@ std::map<uvm_reg_addr_t, uvm_reg_data_t> dut_rw::dut_val;
 class regA : public uvm_reg
 {
  public:
+  // TODO: randomization
   /* rand */ uvm_reg_field* fA1;
 
   UVM_OBJECT_UTILS(regA);
@@ -67,6 +68,7 @@ class regA : public uvm_reg
 class blk1_reg_block : public uvm_reg_block
 {
  public:
+  // TODO: randomization
   /* rand */ regA* r1i1;
   uvm_reg_map* map1;
 
