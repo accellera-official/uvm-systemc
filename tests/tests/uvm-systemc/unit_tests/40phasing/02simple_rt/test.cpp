@@ -141,7 +141,7 @@ class test : public base
     do_delay = false;
   }
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     phase_run[uvm_report_phase::get()] = true;
     if(phase_run.size() != 6)

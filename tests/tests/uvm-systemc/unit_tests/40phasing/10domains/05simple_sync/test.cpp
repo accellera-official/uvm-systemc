@@ -117,7 +117,7 @@ class test : public uvm_component
     domain1.sync(domain2, uvm_main_phase::get(), uvm_post_reset_phase::get());
   }
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     std::cout << "l1  reset:    " << leaf1.start_reset    << " - " << leaf1.end_reset    << std::endl;
     std::cout << "l1  main:     " << leaf1.start_main     << " - " << leaf1.end_main     << std::endl;

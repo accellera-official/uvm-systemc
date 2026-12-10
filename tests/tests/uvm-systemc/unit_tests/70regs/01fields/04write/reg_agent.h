@@ -40,7 +40,7 @@ class field_reg_rw : public uvm::uvm_sequence_item
   : uvm::uvm_sequence_item(name), read(false)
   {}
 
-  virtual void do_copy( const uvm::uvm_object& rhs )
+  void do_copy( const uvm::uvm_object& rhs ) override
   {
     const field_reg_rw* rhs_ = dynamic_cast<const field_reg_rw*>(&rhs);
     if (rhs_ == nullptr)
@@ -56,8 +56,8 @@ class field_reg_rw : public uvm::uvm_sequence_item
     byte_en = rhs_->byte_en;
   }
 
-  virtual bool do_compare( const uvm::uvm_object& rhs,
-                           const uvm::uvm_comparer* comparer ) const
+  bool do_compare( const uvm::uvm_object& rhs,
+                   const uvm::uvm_comparer* comparer ) const override
   {
     const field_reg_rw* rhs_ = dynamic_cast<const field_reg_rw*>(&rhs);
     return rhs_ != nullptr &&
@@ -66,7 +66,7 @@ class field_reg_rw : public uvm::uvm_sequence_item
            data == rhs_->data && byte_en == rhs_->byte_en;
   }
 
-  virtual void do_print( const uvm::uvm_printer& printer ) const
+  void do_print( const uvm::uvm_printer& printer ) const override
   {
     uvm::uvm_sequence_item::do_print(printer);
     printer.print_field_int("read", read, 1);
@@ -75,7 +75,7 @@ class field_reg_rw : public uvm::uvm_sequence_item
     printer.print_field_int("byte_en", byte_en, 4);
   }
 
-  virtual std::string convert2string() const
+  std::string convert2string() const override
   {
     std::ostringstream str;
     str << (read ? "READ" : "WRITE")
@@ -120,7 +120,7 @@ class reg_driver : public uvm::uvm_component
   : uvm::uvm_component(name), seqr_port("seqr_port")
   {}
 
-  virtual void run_phase( uvm::uvm_phase& phase )
+  void run_phase( uvm::uvm_phase& phase ) override
   {
     reg_monitor* mon = dynamic_cast<reg_monitor*>(get_parent()->get_child("mon"));
     if (mon == nullptr)
@@ -153,14 +153,14 @@ class reg_agent : public uvm::uvm_agent
   : uvm::uvm_agent(name), sqr(nullptr), drv(nullptr), mon(nullptr)
   {}
 
-  virtual void build_phase( uvm::uvm_phase& phase )
+  void build_phase( uvm::uvm_phase& phase ) override
   {
     sqr = reg_sequencer::type_id::create("sqr", this);
     drv = reg_driver<DO>::type_id::create("drv", this);
     mon = reg_monitor::type_id::create("mon", this);
   }
 
-  virtual void connect_phase( uvm::uvm_phase& phase )
+  void connect_phase( uvm::uvm_phase& phase ) override
   {
     drv->seqr_port.connect(sqr->seq_item_export);
   }
@@ -177,7 +177,7 @@ class reg2rw_adapter : public uvm::uvm_reg_adapter
     supports_byte_enable = true;
   }
 
-  virtual uvm::uvm_handle<uvm::uvm_sequence_item> reg2bus( const uvm::uvm_reg_bus_op& rw )
+  uvm::uvm_handle<uvm::uvm_sequence_item> reg2bus( const uvm::uvm_reg_bus_op& rw ) override
   {
     auto bus = field_reg_rw::type_id::create_handle("rw");
     bus->read = (rw.kind == uvm::UVM_READ);
@@ -187,8 +187,8 @@ class reg2rw_adapter : public uvm::uvm_reg_adapter
     return bus;
   }
 
-  virtual void bus2reg( const uvm::uvm_sequence_item* bus_item,
-                        uvm::uvm_reg_bus_op& rw )
+  void bus2reg( const uvm::uvm_sequence_item* bus_item,
+                uvm::uvm_reg_bus_op& rw ) override
   {
     const field_reg_rw* bus = dynamic_cast<const field_reg_rw*>(bus_item);
     if (bus == nullptr)

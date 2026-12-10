@@ -188,7 +188,7 @@ public:
     //uvm_set_verbosity_level(UVM_DEBUG);
   }
 
-  void connect_phase(uvm_phase& phase)
+  void connect_phase(uvm_phase& phase) override
   {
     //uvm_phase::get_m_phase_trace() = true;
   }
@@ -197,7 +197,7 @@ public:
   {}
 
   // Start up the checkers
-  void start_of_simulation_phase(uvm_phase& phase)
+  void start_of_simulation_phase(uvm_phase& phase) override
   {
     uvm_domain* uvm_d = uvm_domain::get_uvm_domain();
     uvm_phase* reset_p = uvm_d->find(uvm_reset_phase::get());
@@ -246,7 +246,7 @@ public:
 
   // By the time this runs, the run phase is done, but it should still be
   // EXECUTING due to the runtime phases
-  void main_phase(uvm_phase& phase)
+  void main_phase(uvm_phase& phase) override
   {
     uvm_domain* domain = uvm_domain::get_common_domain();
     uvm_phase* run_phase = domain->find(uvm_run_phase::get());
@@ -262,7 +262,7 @@ public:
     }
   }
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     phase_run[uvm_report_phase::get()] = true;
 

@@ -48,7 +48,9 @@ public:
   reg<sc_uint<8> > q;
   reg<sc_uint<8> > d;
 
+#if IEEE_1666_SYSTEMC < 202301L
   SC_HAS_PROCESS(dut_t);
+#endif
 
   dut_t(sc_module_name nm)
   : sc_module(nm),
@@ -165,7 +167,7 @@ class test : public uvm_test
   //           if not driven, retains value until next direct assignment
   //           (note: Release not supported without DPI)
 
-  void run_phase( uvm_phase& phase )
+  void run_phase( uvm_phase& phase ) override
   {
     phase.raise_objection(this);
 

@@ -281,7 +281,7 @@ class test : public base
     domain1.sync(domain3);
   }
 
-  void run_phase(uvm_phase& phase)
+  void run_phase(uvm_phase& phase) override
   {
     uvm_phase* reset_phase = domain3.find_by_name("reset");
     uvm_phase* main_phase = domain3.find_by_name("main");
@@ -304,7 +304,7 @@ class test : public base
     phase.drop_objection(this, "run phase");
   }
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     uvm_phase* reset_ph;
 

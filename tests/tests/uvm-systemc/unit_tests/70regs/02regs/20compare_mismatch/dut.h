@@ -37,7 +37,9 @@ public:
   // Dummy Registers
   sc_dt::sc_lv<32> myreg[NUM_REGS];
 
+#if IEEE_1666_SYSTEMC < 202301L
   SC_HAS_PROCESS(dut);
+#endif
 
   dut( sc_core::sc_module_name name ) : sc_core::sc_module(name)
   {

@@ -127,7 +127,7 @@ class env : public base
     l1.maxdelay = sc_time(1500, SC_SEC);
   }
 
-  void connect_phase(uvm_phase& phase)
+  void connect_phase(uvm_phase& phase) override
   {
     l1.set_domain(get_domain1());
     l2.set_domain(get_domain2());
@@ -152,14 +152,14 @@ class test : public base
     env2.l2.delay = sc_time(151, SC_SEC);
   }
 
-  void connect_phase(uvm_phase& phase)
+  void connect_phase(uvm_phase& phase) override
   {
     //env1 and env2 comps are in different domains
     env2.l1.set_domain(domain1);
     env2.l2.set_domain(domain2);
   }
 
-  void report_phase(uvm_phase& phase)
+  void report_phase(uvm_phase& phase) override
   {
     phase_map_run[uvm_report_phase::get()] = true;
     if(phase_map_run.size() != 6)
