@@ -134,7 +134,7 @@ class reg_driver : public uvm::uvm_component
       auto rw = seqr_port.peek();
       DO::rw(*rw);
       mon->ap.write(rw);
-      seqr_port.get();
+      auto tmp = seqr_port.get();  // item done
     }
   }
 };

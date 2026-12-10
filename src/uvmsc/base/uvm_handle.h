@@ -25,6 +25,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "uvmsc/base/uvm_globals.h"
+
 namespace uvm
 {
 
@@ -147,15 +149,17 @@ uvm_handle<To> uvm_static_handle_cast(const uvm_handle<From>& ptr) noexcept
 //! create a copy of the same dynamic type. It takes ownership of the copy,
 //! casts it to type T, and returns an owning handle to it.
 //!
-//! If this handle is empty, the object's clone method returns null, or
-//! the cast fails, an empty handle is returned.
+//! Cloning an empty handle shall cause a UVM_FATAL report
 //----------------------------------------------------------------------
 
 template <typename T>
 uvm_handle<T> uvm_handle<T>::clone() const
 {
     if (!ptr_)
+    {
+        uvm_report_fatal("HANDLE_CLONE", "Cannot clone an unassigned uvm_handle.");
         return {};
+    }
 
     auto cloned = uvm_assign_handle(ptr_->clone());
     return uvm_dynamic_handle_cast<T>(cloned);

@@ -119,7 +119,7 @@ class reg_driver: public uvm::uvm_component
       auto rw = seqr_port.peek();     // get_next_item
       DO::rw(*rw);             // rw to dut
       mon->ap.write(rw);      // also pass value to the monitor
-      seqr_port.get();         // item_done
+      auto tmp = seqr_port.get();  // item done
     }
   }
 
