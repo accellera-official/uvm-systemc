@@ -49,6 +49,7 @@ std::map<uvm_reg_addr_t, uvm_reg_data_t> dut_rw::dut_val;
 class regA : public uvm_reg
 {
  public:
+  // TODO: randomization
   /* rand */ uvm_reg_field* fA1;
 
   UVM_OBJECT_UTILS(regA);
@@ -67,6 +68,7 @@ class regA : public uvm_reg
 class blk1_reg_block : public uvm_reg_block
 {
  public:
+  // TODO: randomization
   /* rand */ regA* r1i1;
   uvm_reg_map* map1;
 
@@ -191,7 +193,7 @@ class test : public uvm_test
   virtual void report_phase( uvm_phase& phase )
   {
     uvm_test::report_phase(phase);
-    uvm_report_server* svr = uvm_coreservice_t::get()->get_report_server();
+    auto svr = uvm_coreservice_t::get()->get_report_server();
     if (svr->get_severity_count(UVM_FATAL) +
         svr->get_severity_count(UVM_ERROR) == 0)
       std::cout << "** UVM TEST PASSED **" << std::endl;

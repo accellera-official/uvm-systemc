@@ -31,8 +31,10 @@
 class reg_R : public uvm::uvm_reg
 {
     public:
+        // TODO: randomization
         /* rand */ uvm::uvm_reg_data_t value;
     private:
+        // TODO: randomization
         /* rand */ uvm::uvm_reg_field* _dummy;
 
     public:
@@ -53,6 +55,7 @@ class reg_R : public uvm::uvm_reg
 class block_B : public uvm::uvm_reg_block
 {
     public:
+        // TODO: randomization
         /* rand */ reg_R* R;
         block_B(const std::string & name = "B") :
             uvm::uvm_reg_block(name, uvm::UVM_NO_COVERAGE)

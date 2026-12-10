@@ -44,7 +44,7 @@ public:
   } framek_enum;
   */
 
-  // TODO randomization
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -84,6 +84,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -122,6 +123,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -160,6 +162,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -198,6 +201,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -236,6 +240,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -275,6 +280,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -314,6 +320,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -354,6 +361,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -394,6 +402,7 @@ public:
   } framek_enum;
   */
 
+  // TODO: randomization
   /* rand */ uvm::uvm_reg_field* destination;
   /* rand */ uvm::uvm_reg_field* frame_kind;
   /* rand */ uvm::uvm_reg_field* rsvd;
@@ -430,6 +439,7 @@ public:
 class rfile0_t : public uvm::uvm_reg_block
 {
 public:
+  // TODO: randomization
   /* rand */ ureg0_t* ureg0;
   /* rand */ ureg1_t* ureg1;
   /* rand */ ureg2_t* ureg2;
@@ -509,6 +519,7 @@ public:
 class mmap0_type : public uvm::uvm_reg_block
 {
 public:
+  // TODO: randomization
   /* rand */ rfile0_t* rfile0;
 
   void build()

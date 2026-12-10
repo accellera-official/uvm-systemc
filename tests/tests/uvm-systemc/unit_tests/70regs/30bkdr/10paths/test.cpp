@@ -38,6 +38,7 @@ class r1_typ : public uvm_reg
 class b1_typ : public uvm_reg_block
 {
  public:
+  // TODO: randomization
   /* rand */ r1_typ* r1;
 
   b1_typ(std::string name = "b1_typ")
@@ -57,6 +58,7 @@ class b1_typ : public uvm_reg_block
 class top_blk : public uvm_reg_block
 {
  public:
+  // TODO: randomization
   /* rand */ b1_typ* b1;
 
   top_blk(std::string name = "top_blk")
@@ -256,7 +258,7 @@ int sc_main(int, char*[])
 
   {
     uvm_coreservice_t* cs = uvm_coreservice_t::get();
-    uvm_report_server* svr = cs->get_report_server();
+    auto svr = cs->get_report_server();
 
     svr->report_summarize();
 
